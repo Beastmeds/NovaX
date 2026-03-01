@@ -1,0 +1,23 @@
+{
+  "name": "novax",
+  "version": "1.0.0",
+  "description": "Claude Code - NOVAX Edition",
+  "main": "src/index.js",
+  "type": "module",
+  "bin": {
+    "novax": "src/index.js"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "server": "node src/server.js",
+    "server:dev": "node --watch src/server.js"
+  },
+  "keywords": ["cli", "novax", "claude"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "chalk": "^5.3.0",
+    "inquirer": "^8.2.5"
+  }
+}
