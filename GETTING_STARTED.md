@@ -17,6 +17,8 @@ which novax   # sollte /usr/local/bin/novax oder ähnliches zurückgeben
 # export PATH="$(npm prefix -g)/bin:$PATH"
 ```
 
+> **Optional:** Wenn du den Code online speichern willst, erstelle ein GitHub-Repo und
+> pushe das Projekt wie im README beschrieben. So kannst du später von überall klonen.
 ### NOVAX auf anderem Rechner einrichten
 
 Du kannst einfach den Ordner kopieren oder das Repository auf dem neuen

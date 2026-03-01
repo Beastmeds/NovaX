@@ -33,6 +33,30 @@ sudo npm install -g .
 # und dort dieselben `npm install`-Schritte ausführen.
 ```
 
+### 📦 Repository auf GitHub veröffentlichen
+
+Falls du dein Projekt ins Netz stellen möchtest, kannst du es ganz einfach mit
+GitHub verbinden. Lege dort zunächst ein neues Repository (z. B. `novax`) an,
+dann führe im lokalen Ordner die üblichen Git‑Befehle aus:
+
+```bash
+# (nur beim ersten Mal nötig, wir haben das im Beispiel oben bereits getan)
+git init
+echo "node_modules/" > .gitignore
+git add .
+git commit -m "Initial commit"
+
+# Remote hinzufügen - ersetze die URL mit deiner tatsächlichen Repo-Adresse
+git remote add origin https://github.com/<dein‑konto>/novax.git
+
+# branch umbenennen und pushen
+git branch -M main
+git push -u origin main
+```
+
+Danach ist das Projekt auf GitHub und kann von jedem Rechner mit
+`git clone https://github.com/<dein‑konto>/novax.git` heruntergeladen werden.
+
 > **Tipp:** Nach der globalen Installation sollte der Befehl `novax` überall verfügbar sein. Prüfe mit `which novax`. Wenn nichts zurückkommt, füge das globale npm-Bin-Verzeichnis zu deinem PATH (z.B. `export PATH="$(npm prefix -g)/bin:$PATH"` in `~/.zshrc`).
 ## 💻 Starten
 
