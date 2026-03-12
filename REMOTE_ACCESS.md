@@ -1,6 +1,6 @@
 # 🌐 NOVAX Remote Access Guide
 
-Mit NOVAX Server kannst du von jedem Computer im Netzwerk auf Claude zugreifen!
+Mit NOVAX Server kannst du von jedem Computer im Netzwerk auf dein Nyxion-Modell zugreifen!
 
 ## 🚀 Server starten
 
@@ -34,14 +34,14 @@ Suche nach "IPv4-Adresse"
 
 ## 📡 Curl-Beispiele
 
-> **Hinweis:** Node-Anfragen an Puter.js werden oft mit 403 Forbidden abgelehnt. Wenn du deswegen keine Antworten bekommst, nutze die Web‑UI im Browser (öffnet Puter.js korrekt) oder setze einen Anthropic API-Key in den Einstellungen.
+> **Hinweis:** Der Nyxion-Schlüssel ist fest eingebettet; es sind keine weiteren Einstellungen erforderlich. Sorge lediglich dafür, dass der Server läuft.
 
 
-### 1. Chat mit Claude (einfach)
+### 1. Chat mit Nyxion (einfach)
 
 ```bash
 # Von lokalem Computer
-curl http://localhost:3333/chat?message=Hallo%20Claude
+curl http://localhost:3333/chat?message=Hallo%20Nyxion
 
 # Oder mit POST
 curl -X POST http://localhost:3333/chat \
@@ -95,7 +95,7 @@ curl http://192.168.1.100:3333/health
 | Method | Endpoint | Beschreibung |
 |--------|----------|-------------|
 | GET | `/` | API Info & Dokumentation |
-| GET/POST | `/chat` | Chat mit Claude |
+| GET/POST | `/chat` | Chat mit Nyxion |
 | GET | `/file/read` | Datei lesen |
 | POST | `/file/create` | Datei erstellen |
 | POST | `/file/edit` | Datei bearbeiten |
@@ -116,7 +116,7 @@ curl http://192.168.1.100:3333/health
 ```json
 {
   "message": "Deine Frage hier",
-  "response": "Claude Antwort...",
+  "response": "Nyxion Antwort...",
   "timestamp": "2026-03-01T12:00:00.000Z"
 }
 ```
@@ -213,7 +213,7 @@ const fetch = require('node-fetch');
 const NOVAX_URL = "http://192.168.1.100:3333";
 
 // Chat
-async function askClaude(message) {
+async function askNyxion(message) {
   const response = await fetch(`${NOVAX_URL}/chat`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -234,7 +234,7 @@ async function createFile(path, content) {
   console.log(data.message);
 }
 
-askClaude("Hallo Claude!");
+askNyxion("Hallo Nyxion!");
 ```
 
 ## 🔐 Sicherheit

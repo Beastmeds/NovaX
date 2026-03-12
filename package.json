@@ -1,7 +1,7 @@
 {
   "name": "novax",
   "version": "1.0.0",
-  "description": "Claude Code - NOVAX Edition",
+  "description": "Nyxion Code - NOVAX Edition",
   "main": "src/index.js",
   "type": "module",
   "bin": {
@@ -13,7 +13,7 @@
     "server": "node src/server.js",
     "server:dev": "node --watch src/server.js"
   },
-  "keywords": ["cli", "novax", "claude"],
+  "keywords": ["cli", "novax", "nyxion"],
   "author": "",
   "license": "MIT",
   "dependencies": {

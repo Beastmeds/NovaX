@@ -1,6 +1,6 @@
 import http from 'http';
 import url from 'url';
-import { callClaudeAPI } from './api.js';
+import { callNyxionAPI } from './api.js';
 import fs from 'fs/promises';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -50,7 +50,7 @@ function getWebUI() {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NOVAX - Claude Code Edition</title>
+    <title>NOVAX - Nyxion Edition</title>
     <style>
         * {
             margin: 0;
@@ -145,7 +145,7 @@ function getWebUI() {
             color: #58a6ff;
         }
         
-        .claude-msg {
+        .nyxion-msg {
             background: #1c3a1c;
             border-left: 3px solid #3fb950;
             color: #3fb950;
@@ -245,7 +245,7 @@ function getWebUI() {
             </div>
             
             <div class="content" id="content">
-                <div class="chat-message claude-msg">
+                <div class="chat-message nyxion-msg">
                     Welcome to NOVAX! Type your message below or click menu buttons.
                 </div>
             </div>
@@ -291,7 +291,7 @@ function getWebUI() {
                 if (data.error) {
                     addMessage('error', data.error);
                 } else {
-                    addMessage('claude', data.response);
+                    addMessage('nyxion', data.response);
                 }
             } catch (error) {
                 addMessage('error', 'Error: ' + error.message);
@@ -305,7 +305,7 @@ function getWebUI() {
             
             switch(mode) {
                 case 'chat':
-                    addMessage('claude', 'Chat Mode. Ask me anything!');
+                    addMessage('nyxion', 'Chat Mode. Ask me anything!');
                     break;
                 case 'create':
                     const filename = prompt('Filename:');
@@ -328,11 +328,11 @@ function getWebUI() {
                     }
                     break;
                 case 'help':
-                    addMessage('claude', 'Commands: create [file], edit [file], read [file], or ask any question!');
+                    addMessage('nyxion', 'Commands: create [file], edit [file], read [file], or ask any question!');
                     break;
                 case 'clear':
                     document.getElementById('content').innerHTML = '';
-                    addMessage('claude', 'Chat cleared!');
+                    addMessage('nyxion', 'Chat cleared!');
                     break;
             }
         }
@@ -353,7 +353,7 @@ function getWebUI() {
                 if (result.error) {
                     addMessage('error', result.error);
                 } else {
-                    addMessage('claude', result.message || result.content || JSON.stringify(result));
+                    addMessage('nyxion', result.message || result.content || JSON.stringify(result));
                 }
             } catch (error) {
                 addMessage('error', 'Error: ' + error.message);
@@ -435,10 +435,10 @@ const server = http.createServer(async (req, res) => {
         const content = await fs.readFile(filePath, 'utf-8');
         response = { content: content, sessionId: session.id };
       } else if (data.message) {
-        const claude = await callClaudeAPI(data.message);
+        const nyx = await callNyxionAPI(data.message);
         session.history.push({ role: 'user', content: data.message });
-        session.history.push({ role: 'claude', content: claude });
-        response = { response: claude, sessionId: session.id };
+        session.history.push({ role: 'nyxion', content: nyx });
+        response = { response: nyx, sessionId: session.id };
       } else {
         response = { error: 'Invalid request' };
       }
@@ -454,7 +454,7 @@ const server = http.createServer(async (req, res) => {
       res.setHeader('Content-Type', 'application/json');
       res.writeHead(200);
       res.end(JSON.stringify({
-        message: 'NOVAX - Claude Code Edition',
+        message: 'NOVAX - Nyxion Edition',
         version: '1.0.0',
         endpoints: {
           'GET /': 'Web UI',
@@ -463,7 +463,7 @@ const server = http.createServer(async (req, res) => {
           'GET /health': 'Health check'
         },
         curlExamples: {
-          chat: 'curl -X POST http://localhost:3333/api/session -H "Content-Type: application/json" -d \'{"message":"Hallo Claude"}\'',
+          chat: 'curl -X POST http://localhost:3333/api/session -H "Content-Type: application/json" -d \'{"message":"Hallo Nyxion"}\'',
           create: 'curl -X POST http://localhost:3333/api/session -H "Content-Type: application/json" -d \'{"command":"create","filename":"test.js","content":"console.log(1)"}\'',
           edit: 'curl -X POST http://localhost:3333/api/session -H "Content-Type: application/json" -d \'{"command":"edit","filename":"test.js","content":"console.log(2)"}\'',
           read: 'curl -X POST http://localhost:3333/api/session -H "Content-Type: application/json" -d \'{"command":"read","filename":"test.js"}\''
@@ -501,7 +501,7 @@ const server = http.createServer(async (req, res) => {
         return;
       }
 
-      const response = await callClaudeAPI(message);
+      const response = await callNyxionAPI(message);
       res.setHeader('Content-Type', 'application/json');
       res.writeHead(200);
       res.end(JSON.stringify({
@@ -551,7 +551,7 @@ server.listen(PORT, '0.0.0.0', () => {
   console.log(`\n  1. Chat:`);
   console.log(`  curl -X POST http://localhost:${PORT}/api/session \\`);
   console.log(`    -H "Content-Type: application/json" \\`);
-  console.log(`    -d '{"message":"Hallo Claude"}'`);
+  console.log(`    -d '{"message":"Hallo Nyxion"}'`);
   console.log(`\n  2. Datei erstellen:`);
   console.log(`  curl -X POST http://localhost:${PORT}/api/session \\`);
   console.log(`    -H "Content-Type: application/json" \\`);

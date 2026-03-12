@@ -1,121 +1,71 @@
-# NOVAX - Claude Code Edition 🚀
+# NOVAX - Nyxion Edition 🚀
 
-Dein persönlicher AI-Coding-Assistent direkt im Terminal!
+Eine minimal konfigurierte Version von NOVAX, die ausschließlich dein
+Nyxion-Modell verwendet. Es sind keine Keys oder Provider-Ausbauten nötig –
+dir stehen sofort alle Funktionen zur Verfügung.
 
 ## Installation & Setup
 
-### 1. Bereits installiert ✓
-NOVAX ist global verfügbar. Du kannst es von überall starten:
+Die folgenden Schritte genügen, um NOVAX zu installieren und zu starten:
 
 ```bash
-novax
+cd /Users/nicolloyd/NovaX
+npm install
+sudo npm install -g .
 ```
 
-### 2. Claude API-Key einrichten (Optional aber empfohlen)
-
-1. Besorge dir einen API-Key: https://console.anthropic.com
-2. Starte NOVAX: `novax`
-3. Gehe zu "⚙️ Settings" → "Set API Key"
-4. Füge deinen Key ein und speichere
-
-Danach kann Claude wirklich mit dir sprechen! 🤖
-
-## Features
-
-### 💭 Chat mit Claude
-- Fragen beliebiger Art stellen
-- Code-Tipps bekommen
-- Debugging-Hilfe erhalten
-
-**Spezial-Befehle im Chat:**
-- `create [dateiname]` - Neue Datei erstellen
-- `edit [dateiname]` - Datei bearbeiten
-- `read [dateiname]` - Datei anzeigen
-- `back` - Zum Menü zurück
-
-**Beispiele:**
-```
-You: create hello.js
-You: edit README.md
-You: read package.json
-You: wie kann ich ein Promise in JavaScript verwenden?
-```
-
-### 📝 Project Creator
-Schnell neue Projekte strukturieren
-
-### 📚 Documentation
-Hilfreiche Informationen & Commands
-
-### ⚙️ Settings
-- API-Key verwalten
-- Theme ändern
-- Konfiguration anschauen
+Mit `which novax` kannst du überprüfen, dass der Befehl global erreichbar ist.
 
 ## Konfiguration
 
-Die Konfiguration wird in `~/.novax/config.json` gespeichert:
+Die Anwendung verwendet automatisch den eingebetteten Nyxion-API‑Schlüssel.
+Wenn du spezielle Bedürfnisse hast (Proxy, eigenes Nyxion-Deployment),
+kannst du den Wert `nyxEndpoint` in `~/.novax/config.json` anpassen.
+
+Beispiel `config.json`:
 
 ```json
 {
-  "apiKey": "sk-...",
-  "model": "claude-3-5-sonnet-20241022",
+  "apiKey": "nyx_0RMf7oCBIIrNr_9j7xBo-1xOYd8nZZz9BWeacnqonuI",
+  "model": "nyxion-base",
   "theme": "dark"
 }
 ```
 
-## Verwendungsbeispiele
+Es gibt keine Menüoptionen zum Ändern des Schlüssels oder des Providers – der
+Build ist gesperrt.
 
-### Neue Datei erstellen
-```bash
-$ novax
-→ Chat with Claude
-→ create src/app.js
-[Editor öffnet sich]
-[Speichern und schließen]
-✓ Datei erstellt: src/app.js
-```
+## Features
 
-### Datei bearbeiten
-```bash
-You: edit src/app.js
-[Editor öffnet sich mit aktuellem Inhalt]
-[Änderungen machen]
-✓ Datei aktualisiert: src/app.js
-```
+- 💭 Chat mit Nyxion (Fragen, Code-Hilfe, Debugging)
+- 📝 Dateien erstellen, bearbeiten, lesen
+- 🚀 Interaktive CLI mit Terminal‑Animation und Menüs
+- 🌐 Optionaler Web‑Server für Remote‑Zugriff
 
-### Frage stellen
-```bash
-You: Wie erstelle ich einen REST API mit Node.js?
-Claude: [Detaillierte Antwort]
-```
+**Spezialbefehle im Chat:**
+
+| Befehl | Funktion |
+|--------|----------|
+| `create [name]` | Datei erstellen |
+| `edit [name]` | Datei bearbeiten |
+| `read [name]` | Datei lesen |
+| `back` | Zurück ins Menü |
+
+## Nutzung
+
+- `novax` – Interaktive CLI
+- `npm run server` – Starte den Web‑Server (http://localhost:3333)
+- `./novax-cli.sh` – Remote‑CLI via curl
 
 ## Troubleshooting
 
-**NOVAX startet nicht?**
-```bash
-which novax  # Sollte den Pfad anzeigen
-novax --version  # Version prüfen
-```
+- **Befehl nicht gefunden?** Stelle sicher, dass der globale npm-Bin-Pfad in
+  deiner PATH-Variable enthalten ist.
+- **Keine Chat-Antworten?** Prüfe deine Internetverbindung.
+- **Editor startet nicht?** Setze `export EDITOR=nano` oder einen anderen Editor.
 
-**API-Key funktioniert nicht?**
-- Überprüfe den Key auf https://console.anthropic.com
-- Stelle sicher, dass der Key korrekt eingegeben wurde
-- Prüfe in ~/.novax/config.json ob der Key gespeichert ist
+## Aktualisierung
 
-**Editor öffnet nicht?**
-- Stelle sicher, dass du einen Standard-Editor hast (nano, vim, etc.)
-- Setze EDITOR-Umgebungsvariable: `export EDITOR=nano`
-
-## Keyboard Shortcuts in Menüs
-
-- ⬆️ ⬇️ - Navigieren
-- Enter - Auswählen
-- Escape - Abbrechen
-
-## Updates
-
-Um NOVAX zu aktualisieren:
 ```bash
 cd /Users/nicolloyd/NovaX
 git pull
@@ -124,4 +74,4 @@ sudo npm install -g . --force
 
 ---
 
-**Made with ❤️ by you | Powered by Claude AI**
+*Powered by Nyxion. Alle anderen KI-Anbieter wurden deaktiviert.*

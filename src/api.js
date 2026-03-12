@@ -5,7 +5,7 @@ import os from 'os';
 const configDir = path.join(os.homedir(), '.novax');
 const configFile = path.join(configDir, 'config.json');
 
-// Konfiguration initialisieren
+// Konfiguration initialisieren (enthält fest eingebetteten Nyxion-Schlüssel)
 export async function initConfig() {
   try {
     await fs.mkdir(configDir, { recursive: true });
@@ -14,10 +14,10 @@ export async function initConfig() {
       await fs.access(configFile);
     } catch {
       const defaultConfig = {
-        apiKey: '',
-        model: 'claude-3-5-sonnet-20241022',
-        theme: 'dark',
-        useApifree: false
+        // permanently use the Nyxion key provided by the user
+        apiKey: 'nyx_0RMf7oCBIIrNr_9j7xBo-1xOYd8nZZz9BWeacnqonuI',
+        model: 'nyxion-base',
+        theme: 'dark'
       };
       await fs.writeFile(configFile, JSON.stringify(defaultConfig, null, 2));
     }
@@ -36,162 +36,51 @@ export async function getConfig() {
   }
 }
 
-// API-Key speichern
+// API-Key speichern (nicht erlaubt – Nyxion–Key ist fest vorgegeben)
 export async function setApiKey(apiKey) {
-  try {
-    const config = await getConfig() || {};
-    config.apiKey = apiKey;
-    await fs.writeFile(configFile, JSON.stringify(config, null, 2));
-    return true;
-  } catch {
-    return false;
-  }
+  console.log('Dieser Build verwendet ausschließlich einen eingebetteten Nyxion-Key; eine Änderung ist nicht möglich.');
+  return false;
 }
 
-// Claude API aufrufen - nutzt Puter.js oder direkten API-Key
-// API key kann aus der Konfiguration oder aus der Umgebung (API_KEY) kommen.
-export async function callClaudeAPI(message) {
+// Nyxion chat API aufrufen – ausschließlich Nyxion im Einsatz
+// API key kommt ausschließlich aus der Konfiguration (statisch eingebettet).
+export async function callNyxionAPI(message) {
+  // always use Nyxion with the configured key; other providers disabled
   const config = await getConfig();
-  const model = config?.model || process.env.CLAUDE_MODEL || 'claude-3-5-sonnet-20241022';
-
-  // Check für env var API_KEY zuerst, dann config
-  const apiKey = process.env.API_KEY || config?.apiKey || '';
-
-  if (apiKey) {
-    return await callDirectAPI(message, model, apiKey);
+  const model = config?.model || 'nyxion-base';
+  const apiKey = config?.apiKey || '';
+  if (!apiKey) {
+    return 'Fehler: kein Nyxion-Schlüssel konfiguriert';
   }
-
-  // Fallback: Nutze Puter.js (kostenlos, unbegrenzt)
-  return await callPuterAPI(message, model);
+  return await callNyxionAPIInternal(message, model, apiKey);
 }
 
-// Direkte Claude API (Anthropic oder apifree)
-async function callDirectAPI(message, model, apiKey) {
-  // optionales Flag in config/env um apifree statt Anthropic zu verwenden
-  const config = await getConfig();
-  const useApifree = process.env.USE_APIFREE === '1' || config?.useApifree;
-  
+
+// Nyxion custom API support (internal)
+async function callNyxionAPIInternal(message, model, apiKey) {
   try {
-    if (useApifree) {
-      // Apifree expects chat/completions payload
-      const response = await fetch('https://api.apifree.ai/v1/chat/completions', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${apiKey}`
-        },
-        body: JSON.stringify({
-          model: model,
-          max_tokens: 1024,
-          messages: [
-            { role: 'user', content: message }
-          ],
-          parallel_tool_calls: true,
-          stream: false,
-          temperature: 1
-        })
-      });
-
-      const data = await response.json();
-      if (data.error) {
-        return 'API Fehler: ' + (data.error.message || JSON.stringify(data.error));
-      }
-
-      // Apifree wraps text under choices[0].message.content
-      return data.choices?.[0]?.message?.content || 'Keine Antwort erhalten';
-    } else {
-      // Default Anthropic endpoint
-      const response = await fetch('https://api.anthropic.com/v1/messages', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-api-key': apiKey,
-          'anthropic-version': '2023-06-01'
-        },
-        body: JSON.stringify({
-          model: model,
-          max_tokens: 1024,
-          messages: [
-            { role: 'user', content: message }
-          ]
-        })
-      });
-
-      const data = await response.json();
-      
-      if (data.error) {
-        return 'API Fehler: ' + (data.error.message || 'Unbekannter Fehler');
-      }
-
-      return data.content?.[0]?.text || 'Keine Antwort erhalten';
-    }
-  } catch (error) {
-    return 'Verbindungsfehler: ' + error.message;
-  }
-}
-
-// Puter.js API (kostenlos, keine Keys nötig)
-async function callPuterAPI(message, model) {
-  try {
-    // Puter.js Wrapper - macht HTTP Request zu Puter Backend
-    const response = await fetch('https://api.puter.com/ai/chat', {
+    const response = await fetch('https://nyxion.onrender.com/api/chat', {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json'
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${apiKey}`
       },
       body: JSON.stringify({
-        message: message,
-        model: model || 'claude-sonnet-4-6'
+        model,
+        messages: [{ role: 'user', content: message }]
       })
     });
 
-    if (response.status === 403) {
-      // Der Public-Endpunkt lässt Node-Anfragen nicht durch.
-      // Der Browser-Client (Web‑UI) funktioniert aber, daher weisen wir den Benutzer darauf hin.
-      return 'Puter.js hat die Anfrage abgelehnt (403 Forbidden).\n' +
-             'Bitte öffne die Web‑UI unter http://localhost:3333 im Browser, um den kostenlosen Claude-Zugriff zu nutzen,\n' +
-             'oder setze einen eigenen Anthropic API-Key in Settings.';
-    }
-
     const data = await response.json();
-    
     if (data.error) {
-      return 'Fehler: ' + (data.error || 'Unbekannter Fehler');
+      return 'Nyxion API Fehler: ' + (data.error.message || JSON.stringify(data.error));
     }
 
-    return data.response || data.message || 'Keine Antwort erhalten';
+    // try common fields used by chat APIs
+    return data.choices?.[0]?.message?.content || data.response || data.text || 'Keine Antwort erhalten';
   } catch (error) {
-    // Fallback für Demo ohne echte Puter.js Verbindung
-    return getDemoResponse(message);
+    return 'Erreur bei Nyxion-Verbindung: ' + error.message;
   }
 }
 
-// Demo-Responses wenn Verbindung nicht vorhanden
-function getDemoResponse(message) {
-  const lowerMsg = message.toLowerCase();
-  
-  const responses = {
-    'hallo': 'Hallo! Ich bin Claude, dein AI-Assistent. Wie kann ich dir helfen?',
-    'hello': 'Hello! I\'m Claude, your AI assistant. How can I help?',
-    'help': 'Ich kann dir helfen mit:\n  • Code schreiben und erklären\n  • Fragen beantworten\n  • Debugging-Support\n  • Datei-Operationen\n\nWas brauchst du?',
-    'who': 'Ich bin Claude, entwickelt von Anthropic. Ein KI-Sprachmodell spezialisiert auf Code und technische Fragen.',
-    'what': 'Ich bin NOVAX - Dein persönlicher Claude-powered Coding-Assistent! Ich kann:\n  • Deine Fragen beantworten\n  • Code schreiben und erklären\n  • Dir bei Debugging helfen\n  • Dateien erstellen und bearbeiten\n\nStelle mir einfach eine Frage!',
-    'javascript': 'JavaScript ist eine Programmiersprache, die hauptsächlich im Web verwendet wird. Sie ermöglicht interaktive Webseiten und wird auch in Node.js für Server-Entwicklung genutzt.',
-    'python': 'Python ist eine beliebte Programmiersprache, bekannt für ihre einfache Syntax. Sie wird für Web-Entwicklung, Data Science, AI und viele andere Bereiche verwendet.',
-    'html': 'HTML ist die Markup-Sprache für Webseiten. Sie definiert die Struktur und den Inhalt von Websites.',
-  };
-
-  for (const [key, response] of Object.entries(responses)) {
-    if (lowerMsg.includes(key)) {
-      return response;
-    }
-  }
-
-  return 'Interessante Frage! Du fragst: "' + message + '"\n\n' +
-         'Um vollständige Claude-Antworten zu erhalten, stelle sicher, dass:\n' +
-         '1. Du online bist (für Puter.js) oder verwende die Web‑UI im Browser.\n' +
-         '2. Oder ein API-Key konfiguriert ist (in Settings)\n\n' +
-         'Im Demo-Modus kann ich nur auf bekannte Themen antworten.\n' +
-         'Öffne die Web‑UI (http://localhost:3333) für kostenfreien Zugang, ' +
-         'oder setze einen Anthropic API-Key für unbegrenzte Antworten.';
-}
+// Legacy code for alternate APIs has been removed. NOVAX now always uses the Nyxion endpoint.

@@ -1,15 +1,14 @@
-# NOVAX - Claude Code Edition 🚀
+# NOVAX - Nyxion Edition 🚀
 
-Eine coole CLI-Anwendung mit einer epischen Start-Animation und **kostenfreiem Claude-Zugang via Puter.js**!
+Eine coole CLI-Anwendung mit einer epischen Start-Animation, die **Nyxion direkt integriert**!
 
 ## ✨ Features
 
-✅ **Kostenlos & unbegrenzt** - Dank Puter.js keine API-Keys nötig  
-✅ **Sofort einsatzbereit** - Einfach `novax` tippen und los geht's  
-✅ **Volle Claude-Kraft** - Alle Claude-Modelle verfügbar  
-✅ **Datei-Management** - Dateien erstellen, bearbeiten, lesen  
-✅ **Interaktives CLI** - Schöne Animations & Menüs  
-✅ **Optional API-Key** - Verwende deinen eigenen Anthropic-Key falls gewünscht  
+✅ **Nyxion‑basiert** – die KI ist fest auf dein Nyxion‑Modell konfiguriert
+  (Schlüssel eingebettet).  
+✅ **Sofort einsatzbereit** – Einfach `novax` tippen und los geht's  
+✅ **Datei-Management** – Dateien erstellen, bearbeiten, lesen  
+✅ **Interaktives CLI** – Schöne Animationen & Menüs  
 
 ## 🚀 Installation
 
@@ -72,13 +71,23 @@ npm run server
 
 Server läuft dann auf `http://localhost:3333` und ist im Netzwerk verfügbar!
 
+## 🔐 Unterstützte KI-Anbieter
+
+NOVAX verwendet ausschließlich dein Nyxion-Modell. Eine Auswahl oder
+Fallback zu anderen Systemen ist nicht vorgesehen.
+
+- **Nyxion** – der Schlüssel ist fest in der Konfiguration eingebettet (`nyx_…`).
+  Du musst nichts einstellen; möchte dein eigenes Setup nutzen, siehe `nyxEndpoint` in
+  `~/.novax/config.json` (z.‑B. `https://api.dein-netzwerk/nyxion/v1/chat`).
+
+
 ## 🎯 Quick Start
 
 ```
 novax
-→ 💭 Chat with Claude
+→ 💭 Chat with Nyxion
 You: Erkläre mir Promises in JavaScript
-Claude: [Claude antwortet mit voller Erklärung]
+Nyxion: [Antwort]
 
 You: create test.js
 [Editor öffnet sich - code schreiben]
@@ -88,19 +97,6 @@ You: read test.js
 [Inhalt wird angezeigt]
 ```
 
-## 🤖 Authentifizierung
-
-### Standard: Puter.js (Kostenlos! 🎉)
-- ✅ Keine API-Keys nötig
-- ✅ Kostenlos & unbegrenzt
-- ✅ Keine Registrierung erforderlich
-- **Wird standardmäßig verwendet**
-
-### Optional: Eigener Claude API-Key
-```
-novax → ⚙️  Settings → Set API Key (Anthropic)
-→ API-Key von https://console.anthropic.com eingeben
-```
 
 ## 🌐 Remote Access mit curl
 
@@ -109,7 +105,7 @@ novax → ⚙️  Settings → Set API Key (Anthropic)
 npm run server
 
 # Von anderem Computer aus (ersetze IP):
-curl http://192.168.1.100:3333/chat?message=Hallo%20Claude
+curl http://192.168.1.100:3333/chat?message=Hallo%20Nyxion
 
 # Mit POST:
 curl -X POST http://192.168.1.100:3333/chat \
@@ -124,8 +120,7 @@ curl -X POST http://192.168.1.100:3333/chat \
 - **Getting Started:** [GETTING_STARTED.md](GETTING_STARTED.md)
 - **Setup Guide:** [SETUP.md](SETUP.md)
 - **Remote Access:** [REMOTE_ACCESS.md](REMOTE_ACCESS.md)
-- **Puter.js Docs:** https://docs.puter.com
-- **Claude API:** https://docs.anthropic.com
+- **Nyxion API:** (embedded key, no URL)
 
 ## 💬 Chat-Befehle
 
@@ -134,7 +129,7 @@ curl -X POST http://192.168.1.100:3333/chat \
 | `create [name]` | Neue Datei erstellen |
 | `edit [name]` | Datei bearbeiten |
 | `read [name]` | Datei anzeigen |
-| `[Frage]` | Claude etwas fragen |
+| `[Frage]` | Nyxion etwas fragen |
 | `back` | Zum Menü zurück |
 
 ## 🎨 Menü-Navigation
@@ -143,45 +138,15 @@ curl -X POST http://192.168.1.100:3333/chat \
 - **Enter** - Auswählen  
 - **Esc** - Abbrechen
 
-## 🔧 Konfiguration
 
-### API-Key & Modell
-
-NOVAX verwendet standardmäßig Puter.js für kostenlosen Zugriff. Für eigene API-Keys (z.B. `sk-...` von Anthropic) kannst du:
-
-- `novax` → `⚙️ Settings` → `Set API Key`
-- oder als Umgebungsvariable: `export API_KEY="sk-..."`
-
-Du kannst auch ein anderes Modell wählen, z.B. `anthropic/claude-opus-4.6` oder `claude-sonnet-4.6`.
-Setze es in den Settings oder per Umgebungsvariable:
-
-```bash
-export CLAUDE_MODEL="anthropic/claude-opus-4.6"
-```
-
-**APIFREE-Unterstützung:**
-Füge `USE_APIFREE=1` zu deiner Umgebung hinzu oder setze `useApifree: true` in deiner `~/.novax/config.json`. NOVAX wird dann `https://api.apifree.ai/v1/chat/completions` verwenden, wie in deiner Beispiel‑Curl‑Dokumentation beschrieben.
-
-Konfiguration wird unter `~/.novax/config.json` gespeichert:
-
-```json
-{
-  "apiKey": "sk-XXXX",
-  "model": "anthropic/claude-opus-4.6",
-  "theme": "dark"
-}
-```
-
-Leer gelassener `apiKey` = **Puter.js wird verwendet (kostenlos)** ✨
 
 ## 📖 Mehr Infos
 
 - **Getting Started Guide:** `novax` → `📚 View Documentation`
-- **Fragen?** Starte NOVAX und frag Claude!
+- **Fragen?** Starte NOVAX und frag Nyxion!
 
 ---
 
-**Made with ❤️ | Powered by Claude & Puter.js**
 
 *NOVAX - Dein persönlicher Coding-Assistent, der überall lebt* 🚀
 

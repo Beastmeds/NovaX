@@ -38,7 +38,7 @@ EOF
 # Menu anzeigen
 show_menu() {
     echo -e "${YELLOW}What would you like to do?${NC}"
-    echo "  1) 💭 Chat with Claude"
+    echo "  1) 💭 Chat with Nyxion"
     echo "  2) 📝 Create New File"
     echo "  3) ✏️  Edit File"
     echo "  4) 📖 Read File"
@@ -50,7 +50,7 @@ show_menu() {
 
 # Chat Funktion
 chat_mode() {
-    echo -e "${CYAN}Chat Mode - Ask Claude anything!${NC}"
+    echo -e "${CYAN}Chat Mode - Ask Nyxion anything!${NC}"
     echo "Type 'back' to return to menu"
     echo ""
     
@@ -75,7 +75,7 @@ chat_mode() {
             -H "Content-Type: application/json" \
             -d "{\"message\":\"$message\"}" | grep -o '"sessionId":"[^"]*"' | sed 's/"sessionId":"//' | sed 's/"$//')
         
-        echo -e "${GREEN}Claude: $response${NC}"
+        echo -e "${GREEN}Nyxion: $response${NC}"
         echo ""
     done
 }
@@ -165,7 +165,7 @@ show_docs() {
     echo "  create [file]  - Create new file"
     echo "  edit [file]    - Edit file"
     echo "  read [file]    - Read file"
-    echo "  [question]     - Ask Claude"
+    echo "  [question]     - Ask Nyxion"
     echo ""
     echo -e "${GREEN}Curl Examples:${NC}"
     echo ""
