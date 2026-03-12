@@ -262,8 +262,7 @@ async function showSettings() {
   console.log('  Authentication: ' + chalk.yellow(hasApiKey));
   console.log('  Model: ' + chalk.yellow(config?.model || 'nyxion-base'));
   console.log('  Theme: ' + chalk.yellow(config?.theme || 'dark'));
-  console.log(chalk.gray('\n📝 Hinweis: NOVAX ist so konfiguriert, dass ausschließlich Ihr
-  Nyxion‑Modell verwendet wird.'));
+  console.log(chalk.gray('\n📝 Hinweis: NOVAX ist so konfiguriert, dass ausschließlich Ihr\n  Nyxion‑Modell verwendet wird.'));
 
   const { action } = await inquirer.prompt([
     {
@@ -287,6 +286,7 @@ async function showSettings() {
     } catch (e) {
       console.log(chalk.red('Config-Datei nicht lesbar\n'));
     }
+  }
 }
 
 // Hauptloop

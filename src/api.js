@@ -59,7 +59,7 @@ export async function callNyxionAPI(message) {
 // Nyxion custom API support (internal)
 async function callNyxionAPIInternal(message, model, apiKey) {
   try {
-    const response = await fetch('https://nyxion.onrender.com/api/chat', {
+    const response = await fetch('https://nyxionai.onrender.com/api/chat', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -67,7 +67,7 @@ async function callNyxionAPIInternal(message, model, apiKey) {
       },
       body: JSON.stringify({
         model,
-        messages: [{ role: 'user', content: message }]
+        message: message
       })
     });
 
@@ -76,8 +76,8 @@ async function callNyxionAPIInternal(message, model, apiKey) {
       return 'Nyxion API Fehler: ' + (data.error.message || JSON.stringify(data.error));
     }
 
-    // try common fields used by chat APIs
-    return data.choices?.[0]?.message?.content || data.response || data.text || 'Keine Antwort erhalten';
+    // Nyxion returns an `answer` field; fall back to other common shapes
+    return data.answer || data.choices?.[0]?.message?.content || data.response || data.text || 'Keine Antwort erhalten';
   } catch (error) {
     return 'Erreur bei Nyxion-Verbindung: ' + error.message;
   }
